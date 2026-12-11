@@ -236,11 +236,23 @@ def main():
     with tab_cam:
         cam_mode = st.radio(
             "Camera Mode",
-            ["🤖 Auto-Capture (Live Camera)", "📸 Manual Browser Snap"],
+            ["📸 Browser Camera (Works Online & Local)", "🤖 Auto-Capture (Local Laptop Only)"],
             horizontal=True,
         )
 
-        if cam_mode == "🤖 Auto-Capture (Live Camera)":
+        if cam_mode == "📸 Browser Camera (Works Online & Local)":
+            cam_photo = st.camera_input(
+                "Allow browser camera access, point at a car & number plate, then click Take Photo"
+            )
+            if cam_photo is not None:
+                img = decode_uploaded_image(cam_photo)
+                if img is not None:
+                    analyze_and_display(img)
+        else:
+            st.caption(
+                "Note: Live OpenCV Auto-Capture only works when running locally on your Mac/PC "
+                "(`streamlit run app.py`). On Streamlit Cloud, use **Browser Camera** instead."
+            )
             col_sel, col_btn = st.columns([1, 2])
             with col_sel:
                 cam_index = st.number_input("Camera Index", min_value=0, max_value=5, value=0, step=1)
@@ -263,14 +275,6 @@ def main():
 
             if "auto_captured_img" in st.session_state:
                 analyze_and_display(st.session_state["auto_captured_img"])
-        else:
-            cam_photo = st.camera_input(
-                "Point your camera at a car & number plate, then click Take Photo"
-            )
-            if cam_photo is not None:
-                img = decode_uploaded_image(cam_photo)
-                if img is not None:
-                    analyze_and_display(img)
 
     with tab_upload:
         uploaded = st.file_uploader("Upload a car image", type=["jpg", "jpeg", "png"])
