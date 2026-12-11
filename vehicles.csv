@@ -1,0 +1,6 @@
+plate_number,owner_name,car_model,color,insurance_expiry,registration_status,puc_expiry
+DL01AB1234,Aarav Sharma,Maruti Swift,Red,2027-08-15,Active,2027-02-10
+MH02CD5678,Priya Patel,Hyundai i20,White,2027-05-20,Active,2027-01-30
+KA03EF9012,Rohan Verma,Honda City,White,2025-11-10,Active,2026-06-01
+TN04GH3456,Ananya Iyer,Tata Nexon,Blue,2027-03-12,Active,2027-03-12
+UP05IJ7890,Vikram Singh,Mahindra XUV700,Black,2026-01-05,Suspended,2026-01-05
